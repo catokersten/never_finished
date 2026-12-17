@@ -17,6 +17,14 @@ becomes a new web edition that tests one property of the web.
 | 06 | The page is a map | The whole page is Ghent at a fixed scale; every element sits at its own latitude/longitude. |
 | 07 | Time changes the page | Your local clock picks one of four different pages, a rule of chance picks a note every hour, and the letterforms change by the minute. |
 
+**All at once** (`/combined/`) puts every edition together as one run. The
+seven Sundays are chained back to back into one 64.3 km run from the same
+door, and scrolling is running: a shared map of Ghent, a sky calculated for
+each run's real date and time, and a clock follow the kilometre you are
+reading. Each chapter keeps its own edition's typefaces, colours and
+experiment, and can open the original edition untouched. The finale runs all
+seven routes at once, at their real relative speeds.
+
 The **overview** (the home page) follows the clock too. By day it's a ledger,
 at dawn and in the evening a tally of numbers, and at night just the routes
 drawn on top of each other from the front door.
@@ -37,6 +45,12 @@ never-finished/
 │   ├── style.css
 │   └── main.js
 ├── edition-02/ … edition-07/ (same three files; 04 also has sound.js)
+│
+├── combined/                 ← "All at once": every edition as one run
+│   ├── index.html
+│   ├── style.css             ← each chapter dressed as its own edition
+│   ├── main.js               ← scroll → kilometre → map, sky, clock, finale
+│   └── chapters.js           ← one small builder per edition
 │
 ├── data/                     ← ALL running data lives here
 │   ├── start.js              ← the front door (address + coordinates)
@@ -203,6 +217,23 @@ https://<your-username>.github.io/<repository-name>/edition-01/
 ```
 
 The **Actions** tab of your repository shows each publish and whether it worked.
+
+## The combined edition ("All at once")
+
+- Address: `…/combined/` (also linked from the overview).
+- It reads the same `data/editions.js` and route files as everything else, so
+  **a new week joins it automatically**. It shows up as a new chapter with its
+  route, numbers and notes, and on the shared map.
+- If you want the new week to bring its own signature experiment into the
+  combined run, add a small builder for it in `combined/chapters.js` (look at
+  `ch07` as an example, and register it in `BUILDERS`). Without one, the
+  `generic` builder is used, which works fine.
+- It never changes the edition folders. It reuses their data, fonts and photos,
+  and edition 04's sound engine (`edition-04/sound.js`), and it shows each
+  original edition as it is in a window ("look inside") or on its own page.
+- Its map colour for a new edition is picked automatically; to choose one, add
+  it to `COLOURS` at the top of `combined/main.js`.
+- `?time=23:30` works here too (for chapter 07 and the intro).
 
 ## 10. How to add a new edition next week
 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Finished · All at once — every edition as one run</title>
+  <meta name="description" content="Every weekly edition of Never Finished combined into one continuous run through Ghent.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    ALL AT ONCE — THE COMBINED EDITION
+    Every edition in data/editions.js, chained into one continuous run
+    from the same front door. Scrolling the text column is running:
+    the fixed panel (map, sky, clock) follows the kilometre you are
+    reading. Each chapter keeps its own edition's typefaces, colours
+    and signature interaction (combined/chapters.js), and can open the
+    original edition untouched, inside this page or on its own.
+    Nothing in the edition-XX folders is changed by this section.
+  -->
+
+  <!-- the fixed panel: sky, shared map of Ghent, clock, progress -->
+  <aside class="panel" data-panel aria-label="Map, clock and progress">
+    <canvas class="panel__sky" data-sky></canvas>
+    <svg class="panel__map" data-map role="img" aria-label="Map of Ghent with every route"></svg>
+    <div class="hud">
+      <p class="hud__date" data-hud-date></p>
+      <p class="hud__clock" data-hud-clock>--:--</p>
+      <p class="hud__line" data-hud-line></p>
+    </div>
+    <div class="total" data-total>
+      <div class="total__bar" data-bar></div>
+      <p class="total__line" data-total-line></p>
+    </div>
+  </aside>
+
+  <!-- the column you read (and run) -->
+  <main class="column" data-column>
+    <section class="intro" data-intro>
+      <a class="intro__back" href="../">← Never Finished</a>
+      <p class="intro__kicker">Every edition, as one run</p>
+      <h1 class="intro__title">All at<br>once</h1>
+      <p class="intro__lede" data-lede></p>
+      <p class="intro__now" data-now></p>
+      <ol class="intro__index" data-index></ol>
+      <p class="intro__go">Scroll to start running ↓</p>
+    </section>
+
+    <div data-chapters></div>
+
+    <section class="finale" data-finale></section>
+  </main>
+
+  <!-- a window onto an original edition, exactly as it is -->
+  <dialog class="peek" data-peek>
+    <div class="peek__bar">
+      <span data-peek-title></span>
+      <a data-peek-open href="#" target="_top">open on its own ↗</a>
+      <button type="button" data-peek-close>close ×</button>
+    </div>
+    <iframe class="peek__frame" data-peek-frame title="Original edition" src="about:blank"></iframe>
+  </dialog>
+</body>
+</html>

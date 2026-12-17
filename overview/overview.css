@@ -84,6 +84,24 @@ body.is-night .clockline { margin-top: 16px; }
 
 .archive { min-height: 50vh; }
 
+/* the combined edition: every week as one run */
+.all-link {
+  display: flex; align-items: baseline; gap: .5em;
+  margin: 0 var(--gutter);
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 600;
+  font-stretch: 80%;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.all-link span { color: var(--accent); font-weight: 400; }
+.all-link b { margin-left: auto; font-weight: 400; transition: transform .3s; }
+.all-link:hover b { transform: translateX(6px); }
+.all-link:hover { color: var(--accent); }
+
 /* ── LEDGER ───────────────────────────────────────────────── */
 .ledger { padding: 0 var(--gutter); }
 .ledger__row {
