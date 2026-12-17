@@ -1,0 +1,137 @@
+/* ─────────────────────────────────────────────────────────────
+   EDITION 01 · TEXT ONLY, EXACTLY ONE SCREEN
+   A typographic poster for a foggy morning.
+   Big Shoulders Display (numbers) · IBM Plex Mono (everything said)
+   ───────────────────────────────────────────────────────────── */
+
+@font-face { font-family: 'Shoulders'; src: url('../assets/fonts/big-shoulders-display.woff2') format('woff2-variations'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Plex Mono'; src: url('../assets/fonts/ibm-plex-mono-600.woff2') format('woff2'); font-weight: 600; font-display: block; }
+
+:root {
+  --fog: #dedcd5;
+  --ink: #101010;
+  --grey: #9a978f;
+  --pad: clamp(8px, 1.6vmin, 28px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }   /* the restriction: one screen */
+body {
+  background: var(--fog);
+  color: var(--ink);
+  font-family: 'Plex Mono', ui-monospace, monospace;
+  -webkit-text-size-adjust: 100%;
+  touch-action: none;   /* no pinch-zoom, no pull-to-scroll */
+  overscroll-behavior: none;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: .08em; }
+
+/* the poster is the viewport, exactly */
+.poster {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  width: 100dvw;
+  padding: var(--pad);
+  display: grid;
+  gap: var(--pad);
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.poster.is-set { opacity: 1; }
+
+/* ── landscape: the distance owns the left, the body owns the right ── */
+.poster {
+  grid-template-columns: 58fr 42fr;
+  grid-template-rows: 3.2fr 13fr 13fr 13fr 13fr 3.6fr 9fr 14fr 3.4fr;
+  grid-template-areas:
+    'head  head'
+    'dist  time'
+    'dist  pace'
+    'dist  hr'
+    'dist  climb'
+    'unit  climb'
+    'turns turns'
+    'obs   obs'
+    'route route';
+}
+
+/* ── portrait: a column you read top to bottom ── */
+@media (max-aspect-ratio: 1/1) {
+  .poster {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 2.6fr 22fr 2.4fr 10fr 10fr 8fr 16fr 2.6fr;
+    grid-template-areas:
+      'head  head'
+      'dist  dist'
+      'unit  unit'
+      'time  pace'
+      'hr    climb'
+      'turns turns'
+      'obs   obs'
+      'route route';
+  }
+}
+
+.cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; }
+.cell--head  { grid-area: head; align-items: center; }
+.cell--dist  { grid-area: dist; align-items: flex-end; }
+.cell--unit  { grid-area: unit; align-items: flex-start; }
+.cell--time  { grid-area: time; }
+.cell--pace  { grid-area: pace; }
+.cell--hr    { grid-area: hr; }
+.cell--climb { grid-area: climb; }
+.cell--turns { grid-area: turns; }
+.cell--obs   { grid-area: obs; align-items: flex-end; }
+.cell--route { grid-area: route; align-items: center; }
+
+.cell--stat { flex-direction: column; justify-content: flex-end; border-top: max(1px, .15vmin) solid var(--ink); padding-top: .4vmin; }
+.cell--turns { border-top: max(1px, .15vmin) solid var(--ink); }
+.cell--route { border-top: max(1px, .15vmin) solid var(--ink); }
+
+.label {
+  font-size: clamp(9px, 1.25vmin, 15px);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--grey);
+  flex: none;
+  line-height: 1.6;
+}
+.cell--turns .label { position: absolute; top: .4vmin; left: 0; }
+
+/* every [data-fit] gets its font-size from main.js */
+.fit { line-height: .86; font-size: 10px; }
+.fit--line { white-space: nowrap; }
+.fit--wrap { line-height: 1.22; font-style: italic; text-wrap: pretty; max-width: 100%; }
+
+.cell--dist .fit,
+.cell--stat .fit {
+  font-family: 'Shoulders', Impact, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.cell--stat .fit { font-weight: 650; }
+/* in landscape the numbers hang from a right-hand edge */
+@media (min-aspect-ratio: 1/1) { .cell--time .fit, .cell--pace .fit, .cell--hr .fit, .cell--climb .fit { align-self: flex-end; } }
+.cell--dist .fit { font-weight: 900; line-height: .78; margin-bottom: -.06em; }
+.cell--unit .fit { font-family: 'Shoulders', sans-serif; font-weight: 200; letter-spacing: .25em; text-transform: uppercase; }
+.cell--head .fit { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.cell--head a { font-weight: 600; }
+.cell--route .fit { text-transform: uppercase; letter-spacing: .08em; }
+
+.cell--turns .fit {
+  display: block;
+  font-family: 'Shoulders', sans-serif;
+  font-weight: 300;
+  letter-spacing: .02em;
+  align-self: flex-start;
+  word-spacing: -.12em;
+}
+.cell--turns .r { font-weight: 900; }
+.cell--turns .l { font-weight: 200; color: var(--grey); }
+
+.unit-small { font-size: .32em; font-weight: 300; letter-spacing: .02em; margin-left: .08em; }

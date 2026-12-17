@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Finished · Edition 07 · Time changes the page</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body class="is-loading">
+  <!--
+    EDITION 07 — TIME CHANGES THE PAGE
+    The page reads the visitor's own clock and decides what to be:
+      05:00–08:59  dawn     the run is only a plan: the door, the first steps
+      09:00–16:59  day      everything: full route, all notes, all numbers
+      17:00–21:59  evening  looking back: notes in reverse, the route small
+      22:00–04:59  night    almost nothing: one line, one number, one note
+    Chance, by rule: each hour one note is chosen —
+      (day of the year × 24 + hour) modulo the number of notes allowed now.
+    There is no switch. Developers can preview a time with ?time=23:30
+  -->
+  <main class="page" data-page></main>
+</body>
+</html>

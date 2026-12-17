@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Finished · Edition 05 · The page is one day</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    EDITION 05 — THE PAGE IS ONE DAY
+    The top of this page is 00:00 and the bottom is 23:59 on Sunday
+    29 November 2026. Scrolling is moving through that day. The sky is
+    calculated from where the sun really was above Ghent at that minute
+    (data/lib/sun.js); the run happens between 10:12 and 11:07.
+    The tall .day element only exists to make the page that long:
+    everything you see sits in the fixed .stage.
+  -->
+  <div class="day" data-day aria-hidden="true"></div>
+
+  <div class="stage" data-stage>
+    <canvas class="stage__sky" data-sky></canvas>
+    <div class="stage__sun" data-sun></div>
+    <svg class="stage__city" data-city viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <canvas class="stage__street" data-street></canvas>
+
+    <header class="top">
+      <a href="../">← Never Finished</a>
+      <span>Edition 05 · The page is one day</span>
+    </header>
+
+    <div class="clock" aria-live="off">
+      <p class="clock__time" data-time>00:00</p>
+      <p class="clock__date" data-date></p>
+      <p class="clock__sun" data-sunline></p>
+    </div>
+
+    <section class="run" data-run aria-label="The run">
+      <svg class="run__map" data-map></svg>
+      <dl class="run__stats" data-stats></dl>
+    </section>
+
+    <div class="events" data-events aria-live="polite"></div>
+
+    <nav class="hours" data-hours aria-label="Jump to an hour"></nav>
+    <p class="hint" data-hint>Scroll. The page is a day: this is midnight, and the bottom is midnight again.</p>
+  </div>
+</body>
+</html>

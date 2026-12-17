@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Finished · Edition 04 · The click must mean something</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    EDITION 04 — THE CLICK MUST MEAN SOMETHING
+    Before you click, the page only knows *when*. Each click plays the
+    sound of that moment and only then writes where I was, how hard I
+    was working, and what the sound means. A chart fills up as you
+    listen; after the last sound it tells you what all eight had in
+    common. Sounds are generated (sound.js) unless you add recordings
+    (see assets/audio/edition-04/README.md).
+  -->
+  <header class="head">
+    <a class="head__back" href="../">← Never Finished</a>
+    <p class="head__no">Edition 04 · <span data-date></span></p>
+    <h1 class="head__title">You can see <em>when.</em><br>You have to hear <em>where.</em></h1>
+    <p class="head__intro" data-intro></p>
+    <p class="head__sound">🔈 Sound on. Nothing plays until you press a moment.</p>
+  </header>
+
+  <div class="stage">
+    <ol class="tape" data-tape aria-label="Moments of the run, in time order"></ol>
+
+    <aside class="ledger" aria-live="polite">
+      <p class="ledger__title">What the listening shows</p>
+      <svg class="plot" data-plot viewBox="0 0 400 325" role="img" aria-label="Loudness against pace, filled in as you listen"></svg>
+      <p class="ledger__text" data-conclusion>Nothing heard yet. The chart is empty on purpose.</p>
+      <p class="ledger__count" data-count></p>
+    </aside>
+  </div>
+
+  <footer class="foot" data-foot></footer>
+</body>
+</html>

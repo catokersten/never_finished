@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Never Finished · Edition 01 · Text only, exactly one screen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    EDITION 01 — TEXT ONLY, EXACTLY ONE SCREEN
+    Rule: nothing but text, and all of it on one screen, from a phone
+    to a cinema display. No images, no scrolling, no zooming.
+    How: the screen is cut into a grid; main.js measures every cell
+    and sets each piece of text to the largest size that still fits.
+    Content comes from data/routes/route-01.js.
+  -->
+  <main class="poster" data-poster aria-label="Edition 01, a run on Sunday 1 November 2026">
+    <div class="cell cell--head"><p class="fit fit--line" data-fit><a href="../">← Never Finished</a> <span data-head></span></p></div>
+    <div class="cell cell--dist"><p class="fit fit--line fit--giant" data-fit data-dist></p></div>
+    <div class="cell cell--unit"><p class="fit fit--line" data-fit>kilometres</p></div>
+    <div class="cell cell--stat cell--time"><span class="label">time</span><p class="fit fit--line" data-fit data-time></p></div>
+    <div class="cell cell--stat cell--pace"><span class="label">pace / km</span><p class="fit fit--line" data-fit data-pace></p></div>
+    <div class="cell cell--stat cell--hr"><span class="label">heart / bpm</span><p class="fit fit--line" data-fit data-hr></p></div>
+    <div class="cell cell--stat cell--climb"><span class="label">climb</span><p class="fit fit--line" data-fit data-climb></p></div>
+    <div class="cell cell--stat cell--turns"><span class="label" data-turns-label>turns, in the order they came</span><p class="fit fit--line" data-fit data-turns></p></div>
+    <div class="cell cell--obs"><p class="fit fit--wrap" data-fit data-obs></p></div>
+    <div class="cell cell--route"><p class="fit fit--line" data-fit data-route></p></div>
+  </main>
+</body>
+</html>

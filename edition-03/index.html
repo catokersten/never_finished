@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Never Finished · Edition 03 · Two readings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    EDITION 03 — MOBILE AND DESKTOP, TWO READINGS
+    The same run (data/routes/route-03.js) is written twice:
+      · .walk  — for a phone, read on the move: one moment per screen,
+                 in order, with my pulse beating in the corner.
+      · .desk  — for a big screen, read sitting down: map, splits,
+                 heart rate and notes as one linked instrument.
+    style.css decides which one you get (breakpoint: 900px wide).
+  -->
+
+  <!-- ── MOBILE: the walk ─────────────────────────────────── -->
+  <main class="walk" data-walk aria-label="The run, one moment at a time"></main>
+
+  <!-- ── DESKTOP: the desk ────────────────────────────────── -->
+  <main class="desk" data-desk aria-label="The run, as a linked map and chart">
+    <header class="desk__head">
+      <a href="../">← Never Finished</a>
+      <span>Edition 03 / Two readings / desktop reading</span>
+      <span data-desk-date></span>
+    </header>
+    <section class="desk__title">
+      <h1 data-desk-title></h1>
+      <p data-desk-summary></p>
+    </section>
+    <section class="desk__totals" data-desk-totals></section>
+    <figure class="desk__map">
+      <figcaption>Fig. 1 — Route, north up. Numbers mark the nine notes. Hover anything to link it everywhere.</figcaption>
+      <svg data-map role="img" aria-label="Map of the route"></svg>
+    </figure>
+    <figure class="desk__chart">
+      <figcaption>Fig. 2 — Pace per kilometre (bars, faster is taller) and heart rate (line).</figcaption>
+      <svg data-chart role="img" aria-label="Pace and heart-rate chart" viewBox="0 0 1000 360" preserveAspectRatio="none"></svg>
+      <div class="desk__readout" data-readout></div>
+    </figure>
+    <section class="desk__mirror" data-mirror></section>
+    <section class="desk__log">
+      <h2>Log</h2>
+      <table data-log></table>
+    </section>
+    <footer class="desk__foot">On a phone this page is a different thing altogether: one moment per screen, read on the move. Same run, same numbers.</footer>
+  </main>
+</body>
+</html>

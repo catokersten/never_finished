@@ -1,0 +1,10 @@
+{
+  "name": "never-finished",
+  "private": true,
+  "type": "module",
+  "description": "A weekly running route through Ghent, one web experiment per week.",
+  "scripts": {
+    "check": "node tools/check-data.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

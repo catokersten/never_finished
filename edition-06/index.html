@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Never Finished · Edition 06 · The page is a map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!--
+    EDITION 06 — THE PAGE IS A MAP
+    The whole document is one sheet of Ghent at a fixed scale. Every
+    element is placed at its own latitude and longitude (main.js →
+    place()), so the layout *is* the geography. Scroll or drag in any
+    direction. No map service, no tiles: the route, the water and the
+    labels are drawn by this page from data/routes/route-06.js and
+    data/ghent.js.
+  -->
+  <div class="sheet" data-sheet>
+    <svg class="sheet__svg" data-svg aria-hidden="true"></svg>
+    <div class="sheet__labels" data-labels></div>
+  </div>
+
+  <!-- fixed instruments on top of the map -->
+  <header class="title">
+    <a href="../">← Never Finished</a>
+    <h1>Edition 06<br><span>The page is a map</span></h1>
+    <p data-summary></p>
+  </header>
+
+  <aside class="instruments">
+    <div class="compass" aria-hidden="true">N<span>↑</span></div>
+    <div class="scale" data-scale><span></span><b>500 m</b></div>
+    <p class="readout" data-readout></p>
+    <button class="home" type="button" data-home>back to the door</button>
+  </aside>
+
+  <section class="card" data-card hidden aria-live="polite"></section>
+</body>
+</html>

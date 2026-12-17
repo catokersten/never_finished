@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool · GPX → coordinates</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { font: 15px/1.5 ui-monospace, Menlo, monospace; max-width: 820px; margin: 40px auto; padding: 0 20px; background: #f4f3ee; color: #111; }
+    h1 { font-size: 22px; }
+    textarea { width: 100%; height: 320px; font: 12px ui-monospace, monospace; }
+    .stats { background: #111; color: #f4f3ee; padding: 10px 14px; white-space: pre-wrap; }
+    label { display: block; margin: 14px 0 6px; }
+  </style>
+</head>
+<body>
+  <!--
+    A helper, not part of the website's design. Export a run as GPX from
+    Strava / Garmin / your watch app, open this page (on your local
+    preview: http://localhost:8000/tools/gpx-to-coordinates.html),
+    choose the file, and copy the result into data/routes/route-XX.js.
+    Nothing is uploaded anywhere: the file is read in your browser.
+  -->
+  <p><a href="../">← back to the archive</a></p>
+  <h1>GPX → coordinates for a route file</h1>
+  <p>Choose a GPX file exported from your watch or running app. You get a <code>coordinates: [...]</code> block (thinned to one point every ~25 m) plus the real distance, ready to paste into <code>data/routes/route-XX.js</code>.</p>
+  <input type="file" accept=".gpx" id="file">
+  <label for="every">keep one point every <input id="every" type="number" value="25" min="5" max="200" style="width:5em"> metres</label>
+  <p class="stats" id="stats">No file yet.</p>
+  <textarea id="out" spellcheck="false" placeholder="coordinates appear here"></textarea>
+  <script type="module">
+    import { haversine, pathLengthKm, findTurns } from '../data/lib/run.js';
+    const $ = (id) => document.getElementById(id);
+    let points = [];
+    function render() {
+      if (!points.length) return;
+      const every = Number($('every').value) || 25;
+      const kept = [points[0]];
+      for (const p of points) if (haversine(kept[kept.length - 1], p) >= every) kept.push(p);
+      kept.push(points[points.length - 1]);
+      const km = pathLengthKm(points);
+      const turns = findTurns(kept);
+      $('stats').textContent = `${points.length} points in the file → ${kept.length} kept\nreal distance: ${km.toFixed(2)} km  (distanceKm: ${km.toFixed(2)})\nturns ≥35°: ${turns.filter((t) => t.side === 'L').length} left, ${turns.filter((t) => t.side === 'R').length} right`;
+      const rows = [];
+      for (let i = 0; i < kept.length; i += 5) rows.push('    ' + kept.slice(i, i + 5).map(([a, b]) => `[${a.toFixed(5)}, ${b.toFixed(5)}]`).join(', ') + ',');
+      $('out').value = `  coordinates: [\n${rows.join('\n')}\n  ],`;
+    }
+    $('file').addEventListener('change', async (e) => {
+      const text = await e.target.files[0].text();
+      const xml = new DOMParser().parseFromString(text, 'application/xml');
+      points = [...xml.querySelectorAll('trkpt, rtept')].map((n) => [Number(n.getAttribute('lat')), Number(n.getAttribute('lon'))]);
+      if (!points.length) { $('stats').textContent = 'No track points found in this file.'; return; }
+      render();
+    });
+    $('every').addEventListener('input', render);
+  </script>
+</body>
+</html>
